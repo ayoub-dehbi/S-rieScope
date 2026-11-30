@@ -12,11 +12,10 @@ import { api } from "./api.js";
 
 export async function getAll(filters = {}){
     try {
-        const params = Object.fromEntries(
-            Object.entries(filters).filter(([, value]) => value !== "" && value != null)
-        );
-        console.log(filters);
-        console.log(params);
+        // const params = Object.fromEntries(
+        //     Object.entries(filters).filter(([, value]) => value !== "" && value != null)
+        // );
+        let params = filters
         const resp = await api.get("/series" , { params })
     return resp.data
     
@@ -68,4 +67,3 @@ export async function remove(id) {
         console.error(error);
     }
 }
-
