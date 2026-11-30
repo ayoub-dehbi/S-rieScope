@@ -1,7 +1,11 @@
 import { remove } from "../services/serieService.js";
 import { modifie_seeie } from "./form.js"
 
+const sort_genre = document.getElementById("sort_genre")
+const sort_language = document.getElementById("sort_language");
+
 let genre_tab = [];
+let language_tab = [];
 
 
 export function displaySeries(data) {
@@ -93,27 +97,39 @@ export function displaySeries(data) {
 
 
     });
-    set_genres(data);
+    // set_genres(data);
   } else {
     voide.hidden = false;
     number_serise.textContent = "0 série affichée";
-    set_genres(data);
+    // set_genres(data);
   }
 }
 export function set_genres(data) {
-  genre_tab = [];
   data.forEach((serie) => {
+    if (!language_tab.includes(serie.language) )
+        language_tab.push(serie.language)
     serie.genres.forEach((genre) => {
-      genre_tab.push(genre);
+    if (!genre_tab.includes(genre) )
+        genre_tab.push(genre)
     });
   });
-  genre_tab = [...new Set(genre_tab)];
+  console.log(language_tab);
+  
+//   genre_tab = [...new Set(genre_tab)];
   sort_genre.textContent = "";
-  const option = document.createElement("option");
-  option.setAttribute("value", "");
-  option.setAttribute("class", "text-white bg-gray-800");
-  option.textContent = "tous les goners";
-  sort_genre.append(option);
+  const option_genre = document.createElement("option");
+  option_genre.setAttribute("value", "");
+  option_genre.setAttribute("class", "text-white bg-gray-800");
+  option_genre.textContent = "tous les goners";
+  sort_genre.append(option_genre);
+
+  sort_language.textContent = "";
+  const option_language = document.createElement("option");
+  option_language.setAttribute("value", "");
+  option_language.setAttribute("class", "text-white bg-gray-800");
+  option_language.textContent = "tous les goners";
+  sort_language.append(option_language);
+
   if (genre_tab.length > 1) {
     genre_tab.forEach((genre) => {
       const option = document.createElement("option");
@@ -122,6 +138,16 @@ export function set_genres(data) {
 
       option.textContent = genre;
       sort_genre.append(option);
+    });
+  }
+  if (language_tab.length > 1) {
+    language_tab.forEach((language) => {
+      const option = document.createElement("option");
+      option.setAttribute("value", language);
+      option.setAttribute("class", "text-white bg-gray-800");
+
+      option.textContent = language;
+      sort_language.append(option);
     });
   }
 }
