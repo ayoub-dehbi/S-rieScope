@@ -4,8 +4,10 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Sériescope</title>
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
-    <script type="module" src="js/js.js"></script>
+    <!-- <script type="module" src="js/js.js"></script> -->
+    <script type="module" src="js/main.js"></script>
   </head>
   <body class="flex flex-col gap-4 text-white px-16 bg-slate-950">
     <header class="flex items-center gap-4 bg-black py-3">
@@ -40,6 +42,15 @@
                 placeholder="Ex. The Bear"
               />
             </label>
+            <label class="flex flex-col gap-2" for="name_of_the_serie">
+              <p>language *</p>
+              <input
+                id="language_of_the_serie"
+                class="w-full h-11 p-4 border-gray-600 border rounded-lg"
+                type="text"
+                placeholder="Ex. English"
+              />
+            </label>
             <label  class="flex flex-col gap-2" for="genre">
               <p>Genre(s) *</p>
               <input
@@ -55,7 +66,7 @@
 
             <textarea
               id="description"
-              class="w-full h-20 p-4 border-gray-600 border rounded-lg"
+              class="w-full h-20 p-4  border-gray-600 border rounded-lg"
               name=""
               id=""
               placeholder="Résume la série en quelques mots…"
@@ -83,7 +94,9 @@
           placeholder="Ex. Breaking Bad"
         />
       </label>
-      <div class="grid grid-cols-2 items-end gap-3">
+      <div class="grid grid-cols-1 items-end gap-3">
+        <div class="grid grid-cols-1">
+          
         <label class="flex flex-col gap-2" for="">
           <p>Genre</p>
           <select
@@ -94,6 +107,18 @@
           >
           </select>
         </label>
+        <label class="flex flex-col gap-2" for="">
+          <p>language</p>
+          <select
+            id="sort_language"
+            class="w-full h-11 px-4 border-gray-600 border rounded-lg"
+            name=""
+            id=""
+          >
+          </select>
+        </label>
+        </div>
+
         <button
           id="reinitialiser"
           class="border border-gray-500 text-white h-11 p-3 rounded-xl cursor-pointer"
